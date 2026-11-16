@@ -20,4 +20,4 @@
 
 | 编号 | 涉及文件 | 改动原因 | 是否阻塞上游合并 | 替代方案 | 撤销条件 | 责任人 | 最后复核日期 | patch 文件 |
 |---|---|---|---|---|---|---|---|---|
-| （空） | | | | | | | | |
+| P-UI-001 | tsconfig.json | 上游使用 TS6 已弃用配置（moduleResolution=node10、baseUrl）并依赖 ignoreDeprecations: "6.0" 压制——旧版 IDE 的 TS 服务不识别该值导致 tsconfig 报错。升级为 TS6 现代写法：moduleResolution=bundler、删 baseUrl（paths 值加 ./ 前缀）、删 ignoreDeprecations。ts:check 全量 0 错误 | 否（上游 tsconfig 变动时手工合并，单文件低频） | 保留上游旧写法 + 忽略 IDE 误报（但每次 IDE 打开均报错） | 上游自行升级 TS6 配置后撤销 | liaozip | 2026-11-16 | 内联 |
