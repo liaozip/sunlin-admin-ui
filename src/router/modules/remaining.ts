@@ -211,16 +211,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     }
   },
   {
-    path: '/pms/kb/document/share/:token',
-    component: () => import('@/views/pms/kb/document/share/index.vue'),
-    name: 'PmsKnowledgeDocumentShare',
-    meta: {
-      hidden: true,
-      title: '知识文档分享',
-      noTagsView: true
-    }
-  },
-  {
     path: '/sso',
     component: () => import('@/views/Login/Login.vue'),
     name: 'SSOLogin',
@@ -399,58 +389,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true
     },
     children: [
-      {
-        path: 'spu/add',
-        component: () => import('@/views/mall/product/spu/form/index.vue'),
-        name: 'ProductSpuAdd',
-        meta: {
-          noCache: false, // 需要缓存
-          hidden: true,
-          canTo: true,
-          icon: 'ep:edit',
-          title: '商品添加',
-          activeMenu: '/mall/product/spu'
-        }
-      },
-      {
-        path: 'spu/edit/:id(\\d+)',
-        component: () => import('@/views/mall/product/spu/form/index.vue'),
-        name: 'ProductSpuEdit',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: 'ep:edit',
-          title: '商品编辑',
-          activeMenu: '/mall/product/spu'
-        }
-      },
-      {
-        path: 'spu/detail/:id(\\d+)',
-        component: () => import('@/views/mall/product/spu/form/index.vue'),
-        name: 'ProductSpuDetail',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: 'ep:view',
-          title: '商品详情',
-          activeMenu: '/mall/product/spu'
-        }
-      },
-      {
-        path: 'property/value/:propertyId(\\d+)',
-        component: () => import('@/views/mall/product/property/value/index.vue'),
-        name: 'ProductPropertyValue',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: 'ep:view',
-          title: '商品属性值',
-          activeMenu: '/product/property'
-        }
-      }
     ]
   },
   {
@@ -461,18 +399,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true
     },
     children: [
-      {
-        path: 'order/detail/:id(\\d+)',
-        component: () => import('@/views/mall/trade/order/detail/index.vue'),
-        name: 'TradeOrderDetail',
-        meta: { title: '订单详情', icon: 'ep:view', activeMenu: '/mall/trade/order' }
-      },
-      {
-        path: 'after-sale/detail/:id(\\d+)',
-        component: () => import('@/views/mall/trade/afterSale/detail/index.vue'),
-        name: 'TradeAfterSaleDetail',
-        meta: { title: '退款详情', icon: 'ep:view', activeMenu: '/mall/trade/after-sale' }
-      }
     ]
   },
   {
@@ -481,16 +407,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'MemberCenter',
     meta: { hidden: true },
     children: [
-      {
-        path: 'user/detail/:id',
-        name: 'MemberUserDetail',
-        meta: {
-          title: '会员详情',
-          noCache: true,
-          hidden: true
-        },
-        component: () => import('@/views/member/user/detail/index.vue')
-      }
     ]
   },
   {
@@ -517,28 +433,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     meta: { hidden: true },
     component: Layout,
     children: [
-      {
-        path: 'template/decorate/:id',
-        name: 'DiyTemplateDecorate',
-        meta: {
-          title: '模板装修',
-          noCache: false,
-          hidden: true,
-          activeMenu: '/mall/promotion/diy-template/diy-template'
-        },
-        component: () => import('@/views/mall/promotion/diy/template/decorate.vue')
-      },
-      {
-        path: 'page/decorate/:id',
-        name: 'DiyPageDecorate',
-        meta: {
-          title: '页面装修',
-          noCache: false,
-          hidden: true,
-          activeMenu: '/mall/promotion/diy-template/diy-page'
-        },
-        component: () => import('@/views/mall/promotion/diy/page/decorate.vue')
-      }
     ]
   },
   {
@@ -547,52 +441,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'OaDetail',
     meta: { hidden: true },
     children: [
-      {
-        path: 'reimbursement/detail/:id',
-        name: 'OaReimbursementDetail',
-        component: () => import('@/views/oa/reimbursement/detail/index.vue'),
-        meta: {
-          title: '费用报销',
-          hidden: true,
-          noCache: true,
-          activeMenu: '/oa/process/reimbursement'
-        }
-      },
-      {
-        path: 'overtime/detail/:id',
-        name: 'OaOvertimeApplyDetail',
-        component: () => import('@/views/oa/overtime/detail/index.vue'),
-        meta: { title: '加班申请', hidden: true, noCache: true, activeMenu: '/oa/process/overtime' }
-      },
-      {
-        path: 'leave/detail/:id',
-        name: 'OaLeaveApplyDetail',
-        component: () => import('@/views/oa/leave/detail/index.vue'),
-        meta: { title: '请假申请', hidden: true, noCache: true, activeMenu: '/oa/process/leave' }
-      },
-      {
-        path: 'regular/detail/:id',
-        name: 'OaRegularApplyDetail',
-        component: () => import('@/views/oa/regular/detail/index.vue'),
-        meta: { title: '转正申请', hidden: true, noCache: true, activeMenu: '/oa/process/regular' }
-      },
-      {
-        path: 'resign/detail/:id',
-        name: 'OaResignApplyDetail',
-        component: () => import('@/views/oa/resign/detail/index.vue'),
-        meta: { title: '离职申请', hidden: true, noCache: true, activeMenu: '/oa/process/resign' }
-      },
-      {
-        path: 'discussion/detail/:id',
-        name: 'OaDiscussionDetail',
-        component: () => import('@/views/oa/discussion/detail/index.vue'),
-        meta: {
-          title: '讨论详情',
-          hidden: true,
-          noCache: true,
-          activeMenu: '/oa/discussion/list'
-        }
-      }
     ]
   },
   {
@@ -601,79 +449,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'PmsCenter',
     meta: { hidden: true },
     children: [
-      {
-        path: 'pm/iteration/detail/:id(\\d+)',
-        name: 'PmsIterationDetail',
-        meta: {
-          title: '迭代详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/pms/pm/project/list'
-        },
-        component: () => import('@/views/pms/pm/iteration/detail/index.vue')
-      },
-      {
-        path: 'pm/project/detail/:id(\\d+)',
-        name: 'PmsProjectDetail',
-        meta: {
-          title: '项目详情',
-          noCache: true,
-          hidden: true,
-          viewKey: 'PmsProjectDetail',
-          activeMenu: '/pms/pm/project/list'
-        },
-        component: () => import('@/views/pms/pm/project/detail/index.vue')
-      },
-      {
-        path: 'pm/project/config/:id(\\d+)',
-        name: 'PmsProjectConfig',
-        meta: {
-          title: '项目设置',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/pms/pm/project/list'
-        },
-        component: () => import('@/views/pms/pm/project/config/index.vue')
-      },
-      {
-        path: 'kb/library/:libraryId(\\d+)',
-        name: 'PmsKnowledgeLibraryDetail',
-        meta: {
-          title: '知识库详情',
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          viewKey: 'PmsKnowledgeDocument',
-          activeMenu: '/pms/kb/library'
-        },
-        component: () => import('@/views/pms/kb/document/index.vue')
-      },
-      {
-        path: 'kb/library/:libraryId(\\d+)/folder/:folderId(\\d+)',
-        name: 'PmsKnowledgeFolderDetail',
-        meta: {
-          title: '文件夹详情',
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          viewKey: 'PmsKnowledgeDocument',
-          activeMenu: '/pms/kb/library'
-        },
-        component: () => import('@/views/pms/kb/document/index.vue')
-      },
-      {
-        path: 'kb/library/:libraryId(\\d+)/document/:documentId(\\d+)',
-        name: 'PmsKnowledgeDocumentDetail',
-        meta: {
-          title: '文档详情',
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          viewKey: 'PmsKnowledgeDocument',
-          activeMenu: '/pms/kb/library'
-        },
-        component: () => import('@/views/pms/kb/document/index.vue')
-      }
     ]
   },
   {
@@ -682,94 +457,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'CrmCenter',
     meta: { hidden: true },
     children: [
-      {
-        path: 'clue/detail/:id',
-        name: 'CrmClueDetail',
-        meta: {
-          title: '线索详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/clue'
-        },
-        component: () => import('@/views/crm/clue/detail/index.vue')
-      },
-      {
-        path: 'customer/detail/:id',
-        name: 'CrmCustomerDetail',
-        meta: {
-          title: '客户详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/customer'
-        },
-        component: () => import('@/views/crm/customer/detail/index.vue')
-      },
-      {
-        path: 'business/detail/:id',
-        name: 'CrmBusinessDetail',
-        meta: {
-          title: '商机详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/business'
-        },
-        component: () => import('@/views/crm/business/detail/index.vue')
-      },
-      {
-        path: 'contract/detail/:id',
-        name: 'CrmContractDetail',
-        meta: {
-          title: '合同详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/contract'
-        },
-        component: () => import('@/views/crm/contract/detail/index.vue')
-      },
-      {
-        path: 'receivable-plan/detail/:id',
-        name: 'CrmReceivablePlanDetail',
-        meta: {
-          title: '回款计划详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/receivable-plan'
-        },
-        component: () => import('@/views/crm/receivable/plan/detail/index.vue')
-      },
-      {
-        path: 'receivable/detail/:id',
-        name: 'CrmReceivableDetail',
-        meta: {
-          title: '回款详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/receivable'
-        },
-        component: () => import('@/views/crm/receivable/detail/index.vue')
-      },
-      {
-        path: 'contact/detail/:id',
-        name: 'CrmContactDetail',
-        meta: {
-          title: '联系人详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/contact'
-        },
-        component: () => import('@/views/crm/contact/detail/index.vue')
-      },
-      {
-        path: 'product/detail/:id',
-        name: 'CrmProductDetail',
-        meta: {
-          title: '产品详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/crm/product'
-        },
-        component: () => import('@/views/crm/product/detail/index.vue')
-      }
     ]
   },
   {
@@ -778,161 +465,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
     name: 'HrmCenter',
     meta: { hidden: true },
     children: [
-      {
-        path: 'portal/opening-guide',
-        name: 'HrmPortalOpeningGuide',
-        meta: {
-          title: '员工端开通引导',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/portal/home'
-        },
-        component: () => import('@/views/hrm/portal/opening-guide/index.vue')
-      },
-      {
-        path: 'recruit/post/detail/:id',
-        name: 'HrmRecruitPostDetail',
-        meta: {
-          title: '招聘职位详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/recruit/post'
-        },
-        component: () => import('@/views/hrm/recruit/post/detail/index.vue')
-      },
-      {
-        path: 'recruit/candidate/detail/:id',
-        name: 'HrmRecruitCandidateDetail',
-        meta: {
-          title: '招聘候选人详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/recruit/candidate'
-        },
-        component: () => import('@/views/hrm/recruit/candidate/detail/index.vue')
-      },
-      {
-        path: 'employee/detail/:id',
-        name: 'HrmEmployeeDetail',
-        meta: {
-          title: '员工档案详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/employee/list'
-        },
-        component: () => import('@/views/hrm/employee/detail/index.vue')
-      },
-      {
-        path: 'dept/detail/:id',
-        name: 'HrmDeptDetail',
-        meta: {
-          title: '组织详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/dept'
-        },
-        component: () => import('@/views/hrm/dept/detail/index.vue')
-      },
-      {
-        path: 'attendance/month/detail/:employeeId',
-        name: 'HrmAttendanceMonthDetail',
-        meta: {
-          title: '月度考勤详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/attendance/month'
-        },
-        component: () => import('@/views/hrm/attendance/month/detail/index.vue')
-      },
-      {
-        path: 'performance/plan/detail/:id',
-        name: 'HrmPerformancePlanDetail',
-        meta: {
-          title: '绩效计划详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/performance/plan'
-        },
-        component: () => import('@/views/hrm/performance/plan/detail/index.vue')
-      },
-      {
-        path: 'performance/plan/form',
-        name: 'HrmPerformancePlanForm',
-        meta: {
-          title: 'KPI 考核配置',
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          activeMenu: '/hrm/performance/plan'
-        },
-        component: () => import('@/views/hrm/performance/plan/form/index.vue')
-      },
-      {
-        path: 'performance/assessment/employee/:employeeId',
-        name: 'HrmPerformanceAssessmentEmployee',
-        meta: {
-          title: '员工绩效档案',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/performance/assessment'
-        },
-        component: () => import('@/views/hrm/performance/assessment/employee/index.vue')
-      },
-      {
-        path: 'performance/assessment/detail/:id',
-        name: 'HrmPerformanceAssessmentDetail',
-        meta: {
-          title: '员工考核详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/performance/assessment'
-        },
-        component: () => import('@/views/hrm/performance/assessment/detail/index.vue')
-      },
-      {
-        path: 'insurance/month-record/detail/:id',
-        name: 'HrmInsuranceMonthRecordDetail',
-        meta: {
-          title: '月度社保详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/insurance/month-record'
-        },
-        component: () => import('@/views/hrm/insurance/month-record/detail/index.vue')
-      },
-      {
-        path: 'salary/employee-info/detail/:id',
-        name: 'HrmSalaryEmployeeInfoDetail',
-        meta: {
-          title: '薪资档案详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/salary/employee-info'
-        },
-        component: () => import('@/views/hrm/salary/employee-info/detail/index.vue')
-      },
-      {
-        path: 'salary/history/detail/:id',
-        name: 'HrmSalaryHistoryDetail',
-        meta: {
-          title: '历史工资详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/salary/history'
-        },
-        component: () => import('@/views/hrm/salary/month-record/detail/index.vue')
-      },
-      {
-        path: 'salary/slip/detail/:id',
-        name: 'HrmSalarySlipSendRecordDetail',
-        meta: {
-          title: '工资条发放详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/hrm/salary/slip'
-        },
-        component: () => import('@/views/hrm/salary/slip/send-record/detail/index.vue')
-      }
     ]
   },
   {
@@ -1103,39 +635,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true
     },
     children: [
-      {
-        path: 'product/product/detail/:id',
-        name: 'IoTProductDetail',
-        meta: {
-          title: '产品详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/iot/device/product'
-        },
-        component: () => import('@/views/iot/product/product/detail/index.vue')
-      },
-      {
-        path: 'device/detail/:id',
-        name: 'IoTDeviceDetail',
-        meta: {
-          title: '设备详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/iot/device/device'
-        },
-        component: () => import('@/views/iot/device/device/detail/index.vue')
-      },
-      {
-        path: 'ota/operation/firmware/detail/:id',
-        name: 'IoTOtaFirmwareDetail',
-        meta: {
-          title: '固件详情',
-          noCache: true,
-          hidden: true,
-          activeMenu: '/iot/operation/ota/firmware'
-        },
-        component: () => import('@/views/iot/ota/firmware/detail/index.vue')
-      }
     ]
   },
   {
@@ -1146,45 +645,6 @@ const remainingRouter: AppRouteRecordRaw[] = [
       hidden: true
     },
     children: [
-      {
-        path: 'wm/warehouse/location',
-        component: () => import('@/views/mes/wm/warehouse/location/index.vue'),
-        name: 'MesWmLocation',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: '',
-          title: '库区设置',
-          activeMenu: '/mes/wm/warehouse'
-        }
-      },
-      {
-        path: 'wm/warehouse/area',
-        component: () => import('@/views/mes/wm/warehouse/area/index.vue'),
-        name: 'MesWmArea',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: '',
-          title: '库位设置',
-          activeMenu: '/mes/wm/warehouse'
-        }
-      },
-      {
-        path: 'pro/task/gantt-edit',
-        component: () => import('@/views/mes/pro/task/edit/index.vue'),
-        name: 'MesProTaskGanttEdit',
-        meta: {
-          noCache: true,
-          hidden: true,
-          canTo: true,
-          icon: '',
-          title: '甘特图编辑',
-          activeMenu: '/mes/pro/task'
-        }
-      }
     ]
   },
   {
