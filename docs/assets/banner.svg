@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="SunLin-Admin UI — 燊霖数智中后台管理端">
+  <title>SunLin-Admin UI · 燊霖数智前端</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050A14"/>
+      <stop offset="0.55" stop-color="#071427"/>
+      <stop offset="1" stop-color="#040911"/>
+    </linearGradient>
+    <radialGradient id="haloA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1090 0) scale(400)">
+      <stop stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 310) scale(400)">
+      <stop stop-color="#6366F1" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="100" y1="120" x2="470" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="hairline" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="0.72" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40H40" fill="none" stroke="#7DD3FC" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  <rect width="1200" height="300" fill="url(#haloA)"/>
+  <rect width="1200" height="300" fill="url(#haloB)"/>
+  <path d="M0 0.5H1200" stroke="url(#hairline)"/>
+  <path d="M0 299.5H1200" stroke="url(#hairline)" opacity="0.55"/>
+
+  <rect x="88" y="72" width="2" height="156" fill="#22D3EE" opacity="0.8"/>
+  <text x="110" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3.4" fill="#67E8F9">FRONTEND / ADMIN CONSOLE</text>
+  <text x="104" y="172" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="60" font-weight="700" fill="url(#titleGrad)">SunLin-Admin UI</text>
+  <text x="110" y="208" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#94A3B8">燊霖数智 · 中后台管理端</text>
+  <text x="110" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B"><tspan fill="#22D3EE">$ frontend</tspan><tspan>   ·   VUE 3.5  /  VITE 8  /  ELEMENT PLUS 2.13  /  TS 6.0</tspan></text>
+
+  <g>
+    <rect x="716" y="60" width="404" height="180" rx="14" fill="#0A1424" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.18"/>
+    <circle cx="742" cy="80" r="4" fill="#F87171" fill-opacity="0.75"/>
+    <circle cx="758" cy="80" r="4" fill="#FBBF24" fill-opacity="0.75"/>
+    <circle cx="774" cy="80" r="4" fill="#4ADE80" fill-opacity="0.75"/>
+    <path d="M732 94.5H1104" stroke="#38BDF8" stroke-opacity="0.14"/>
+    <text x="740" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7DD3FC">$ pnpm run dev-server</text>
+    <text x="740" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#94A3B8">VITE 8.1.4 · Vue 3.5.34 · TS 6.0.3</text>
+    <text x="740" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#94A3B8">Local: <tspan fill="#E2E8F0">http://localhost:5173</tspan></text>
+    <text x="740" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#4ADE80">ready in 412 ms</text>
+  </g>
+</svg>

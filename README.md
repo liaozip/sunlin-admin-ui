@@ -1,141 +1,163 @@
-<h1 align="center">sunlin-admin-ui · 燊霖数智前端项目</h1>
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="SunLin-Admin UI · 燊霖数智中后台管理端" width="100%">
+</div>
 
 <p align="center">
- <img src="https://img.shields.io/badge/Vue-3.5.34-blue.svg" alt="Vue 3.5.34">
- <img src="https://img.shields.io/badge/Vite-8.1.4-purple.svg" alt="Vite 8.1.4">
- <img src="https://img.shields.io/badge/Element--Plus-2.13.7-green.svg" alt="Element Plus 2.13.7">
- <img src="https://img.shields.io/badge/TypeScript-6.0.3-blue.svg" alt="TypeScript 6.0.3">
- <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT">
+  <img height="20" alt="Vue 3.5.34" src="https://img.shields.io/badge/Vue-3.5.34-42B883?style=flat-square&amp;labelColor=0B1220&amp;logo=vuedotjs&amp;logoColor=white">
+  <img height="20" alt="Vite 8.1.4" src="https://img.shields.io/badge/Vite-8.1.4-646CFF?style=flat-square&amp;labelColor=0B1220&amp;logo=vite&amp;logoColor=white">
+  <img height="20" alt="Element Plus 2.13.7" src="https://img.shields.io/badge/Element%20Plus-2.13.7-409EFF?style=flat-square&amp;labelColor=0B1220">
+  <img height="20" alt="TypeScript 6.0.3" src="https://img.shields.io/badge/TypeScript-6.0.3-3178C6?style=flat-square&amp;labelColor=0B1220&amp;logo=typescript&amp;logoColor=white">
+  <img height="20" alt="Pinia 3" src="https://img.shields.io/badge/Pinia-3-FFD859?style=flat-square&amp;labelColor=0B1220">
+  <img height="20" alt="License MIT" src="https://img.shields.io/badge/License-MIT-EAB308?style=flat-square&amp;labelColor=0B1220">
 </p>
 
-**燊霖数智 · SunLin-DIT** 企业级单体开发底座的前端，配套后端 [sunlin-admin](https://github.com/liaozip/sunlin-admin)。基于开源项目 [yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3)（`v2026.10`，MIT 协议）二次开发，按月度 tag 长期跟版治理。
+<p align="center">
+  <b>Vue 3 + Vite + Element Plus · 权限、多租户与动态路由开箱即用</b><br>
+  <sub>基线 <code>baseline/ui-1.0.0</code> ← yudao-ui-admin-vue3 <code>v2026.10</code> @ <code>283486d</code> · 开发端口 <code>:5173</code> · 后端 <code>sunlin-server:48080</code></sub>
+</p>
 
-> **治理权威在后端仓**：账号体系、接口契约、通用治理规范（提交规范 / 上游跟随 SOP）以后端 `sunlin-admin/docs/governance/` 为准；本仓 `docs/governance/` 只记载前端特化项。
+---
 
-## 新手必读
+## ▍ 01 · 项目定位
 
-- **环境**：Node.js 22+、pnpm 12+（强制 pnpm，勿用 npm/yarn；`pnpm` 裸命令在 workspace 下会报 `RECURSIVE`，一律用 `pnpm run <script>`）。
-- **后端依赖**：需先启动 `sunlin-server`（默认 `http://127.0.0.1:48080`），前端只负责界面与路由。
-- **本地开发地址**：`http://localhost:5173`（端口见 `.env` 的 `VITE_PORT`；局域网用 `http://10.126.126.2:5173`）。
-- **默认账号**：`SunLin / SunLin@888`，租户「燊霖数智」（与后端初始数据一致，配置在 `.env`）。
-- **服务化**：开发服务由用户级 systemd `sunlin-ui-dev` 托管，已 enable（开机自启 + `linger` 保活）。管理命令：`systemctl --user {status,restart,stop} sunlin-ui-dev`。
+**SunLin-Admin UI** 是燊霖数智单体底座的管理后台前端，与后端 [sunlin-admin](https://github.com/liaozip/sunlin-admin) 配套。采用 Vue 3 + Vite + Element Plus 技术栈，提供 RBAC 权限、多租户、动态路由、字典与国际化等中后台基础能力，按月度上游 tag 长期跟版治理。
 
-## 平台简介
+- **契约优先** —— 接口地址、配置键、版本号与后端硬联动；前后端必须同期合入同名上游 tag。
+- **工程优先** —— 类型检查 0 错误是删除 / 重构的唯一提交门槛；构建、开发、检查全部走具名脚本。
+- **合规优先** —— 上游 MIT 署名与第三方版权头原样保留；演示数据与推广信息由扫描技能常态化拦截。
 
-本项目是**燊霖数智单体底座**的管理后台前端，采用 Vue 3 + Vite + Element Plus 技术栈，提供完整的 RBAC 权限体系、多租户、动态路由与常用中后台能力。
+> **治理权威在后端仓**：账号体系、API 契约、提交规范与跟版 SOP 以 `sunlin-admin/docs/governance/` 与后端 `AGENTS.md` 为准；本仓 `docs/governance/` 只记载前端特化项。
 
-- **来源与裁剪**：基线锚定上游 `v2026.10`（commit `283486d`，tag `baseline/ui-1.0.0`）；按底座决策保留 system / infra / bpm / report / pay / ai（含 ai1）/ mp / im 共 8 个模块，移除 mall / member / erp / wms / crm / mes / hrm / fms / pms / oa / iot 等 11 个模块的上游代码与依赖残留。
-- **品牌与合规**：界面标题统一为「燊霖数智 · SunLin-DIT」，工程名 / 配置前缀 / 包名统一为 `sunlin-*` / `sunlin.*` / `com.sunlin.dit`；MIT 协议要求的上游署名（`Created by 芋道源码`、第三方组件版权头）原样保留。
-- **长期治理**：跟版走「临时分支 revert 品牌映射 → merge 上游 tag → apply 映射 → 残留扫描 → 验证 → 合入 main」流程，配套脚本与检查清单见「治理规范」。
+## ▍ 02 · 核心能力
 
-## 技术栈（实测版本）
-
-| 分类 | 组件 | 版本 |
-|---|---|---|
-| 框架 | Vue | 3.5.34（Composition API） |
-| 构建 | Vite | 8.1.4（pnpm workspace） |
-| UI | Element Plus | 2.13.7 |
-| 语言 | TypeScript | 6.0.3 |
-| 状态 / 路由 | Pinia / Vue Router | 3.0.4 / 5.0.6 |
-| 国际化 | vue-i18n | 11.4.0 |
-| HTTP | axios | 1.16.0 |
-| 样式 | UnoCSS / Sass | 66.6.8 / 1.99.0 |
-| 权限 / 表单 | 动态路由 + 指令鉴权 / form-create | — |
-
-完整依赖见 `package.json`；版本与上游映射见 `docs/governance/version-map.md`。
-
-## 开发工具
-
-推荐 VS Code，配合以下插件（与上游工程约定一致）：
-
-| 插件 | 作用 |
+| 业务域 | 关键页面与能力 |
 |---|---|
-| Vue - Official | Vue + TypeScript 语言支持 |
-| unocss / Iconify IntelliSense | 原子 CSS 与图标预览 |
-| ESLint / Stylelint / Prettier | 代码检查与格式化（配置在仓库根目录） |
-| i18n Ally | 国际化文案辅助 |
-| DotENV | `.env` 文件高亮 |
+| `system` | 用户 / 角色 / 菜单 / 部门 / 岗位 / 字典 / 地区；租户与租户套餐；短信与邮件渠道、模板、日志；站内信；OAuth2 客户端与令牌、社交登录绑定；登录与操作日志 |
+| `infra` | 代码生成（单表 / 主子表 / 树表）、表单构建、系统接口、参数配置、定时任务、文件管理与文件配置、数据源配置；Druid / Redis / Java / SkyWalking 监控；WebSocket 示例；API 访问与错误日志 |
+| `bpm` | 流程模型与定义、流程表单、分类与用户分组；我的流程 / 待办 / 已办 / 抄送；实例管理与报告；表达式、监听器；OA 请假示例与简易设计器 |
+| `report` | 报表设计器（JimuReport）、大屏设计器（GoView） |
+| `pay` | 商户与应用配置、支付 / 退款 / 转账订单、回调通知、钱包与收银台 |
+| `mp` | 公众号账号、粉丝与标签、消息与模板消息、自动回复、菜单与素材、图文草稿与发表记录、数据统计 |
+| `im` | 会话入口、好友 / 群组管理与即时通讯配置 |
+| `ai` · `ai1` | AI 对话 / 写作 / 绘图 / 音乐 / 思维导图 / 知识库 / 模型与 API Key / 工作流；`ai1` 为 Spring AI 版（智能体 / 会话 / 技能 / MCP / 记忆） |
 
-## 内置功能
+## ▍ 03 · 技术架构
 
-以下为本底座保留的能力（按模块目录归纳，仅列界面已实现的分组）：
+```text
+┌─ BROWSER        Vue 3.5.34 · Vite 8.1.4 · Element Plus 2.13.7
+│
+├─ ROUTER         动态路由 · 指令鉴权 · 菜单与权限驱动
+│
+├─ VIEWS          8 个业务域页面 · layout · 通用组件
+│
+├─ STORE / HOOKS  pinia · 字典缓存 · 主题 · i18n
+│
+└─ API            axios 封装 · Token / 租户注入 → :48080
+```
 
-### 系统功能（system）
+请求链路自上而下：页面只调用 `src/api` 的封装函数，Token 与租户信息由请求层统一注入；路由与菜单由后端下发的权限数据驱动，不在前端硬编码。
 
-用户、角色、菜单、部门、岗位管理；租户与租户套餐（SaaS）；字典、地区管理；短信 / 邮件的渠道、模板与日志；站内信（通知公告 / 模板 / 我的消息）；OAuth2 客户端与令牌、第三方社交登录绑定；登录日志、操作日志。
+## ▍ 04 · 技术栈
 
-### 基础设施（infra）
+**运行环境**：Node.js 22+（`package.json` 要求 `>= 20.19.0`）、pnpm 8.6+（强制 pnpm，禁用 npm / yarn）。
 
-代码生成（单表 / 主子表 / 树表）、表单构建、系统接口（Swagger）、参数配置、定时任务与日志、文件管理与文件配置、数据源配置；Druid / Redis / Java 应用 / SkyWalking 监控；WebSocket 示例；API 访问与错误日志。
+| 组件 | 版本 | 组件 | 版本 |
+|---|---|---|---|
+| Vue | 3.5.34 | Vite | 8.1.4 |
+| Element Plus | 2.13.7 | TypeScript | 6.0.3 |
+| Pinia | 3.0.4 | Vue Router | 5.0.6 |
+| vue-i18n | 11.4.0 | axios | 1.16.0 |
+| UnoCSS | 66.6.8 | Sass | 1.99.0 |
 
-### 工作流程（bpm）
+权限走「动态路由 + 指令鉴权」，表单由 form-create 驱动。完整依赖见 `package.json`；版本与上游映射见 `docs/governance/version-map.md`。
 
-流程模型与定义、流程表单、流程分类与用户分组；我的流程 / 待办 / 已办 / 抄送；流程实例管理与报告；流程表达式、流程监听器；OA 请假示例与简易流程设计器。
+**开发工具（VS Code）**：Vue - Official · unocss / Iconify IntelliSense · ESLint / Stylelint / Prettier · i18n Ally · DotENV。配置随仓库提供，无需额外设置。
 
-### 支付管理（pay）
-
-商户与应用配置、支付订单、退款订单、回调通知、转账订单、钱包与收银台（支付渠道接入示例）。
-
-### 数据报表（report）
-
-报表设计器（基于 JimuReport）、大屏设计器（基于 GoView）。
-
-### AI 大模型（ai / ai1）
-
-AI 对话、AI 写作、AI 绘图、AI 音乐、思维导图、知识库、模型与 API Key 管理、AI 工作流；ai1 为 Spring AI 版（智能体 / 会话 / 技能 / MCP / 记忆）。
-
-### 微信公众号（mp）
-
-公众号账号、粉丝与标签管理、消息与模板消息、自动回复、菜单与素材、图文草稿与发表记录、数据统计。
-
-### IM 即时通讯（im）
-
-会话入口、好友 / 群组管理与即时通讯相关配置。
-
-## 快速开始
+## ▍ 05 · 快速开始
 
 ```bash
-# 环境：Node 22+ / pnpm 12+，并已启动后端 sunlin-server（48080）
+# 0 · 前置：Node 22+ / pnpm 8.6+，后端 sunlin-server 已监听 :48080
 git clone git@github.com:liaozip/sunlin-admin-ui.git && cd sunlin-admin-ui
 pnpm install --registry=https://registry.npmmirror.com
 
-pnpm run dev-server     # 开发服务（vite --mode dev，端口见 .env VITE_PORT）
-pnpm run ts:check       # 类型检查（先删 node_modules/.cache/vue-tsc 避免增量缓存假阴性）
-pnpm run build:dev      # 构建到 dist（大仓内存峰值高，先 rm -rf dist 规避安全删除拦截）
+# 1 · 开发服务（vite --mode dev）
+pnpm run dev-server        # http://localhost:5173，端口取 .env 的 VITE_PORT
+# systemd 托管时：systemctl --user restart sunlin-ui-dev
+
+# 2 · 类型检查（唯一提交门槛，先清增量缓存）
+rm -rf node_modules/.cache/vue-tsc
+pnpm run ts:check
+
+# 3 · 构建
+pnpm run build:dev         # 产物 dist/；内存峰值高，可先停 sunlin-ui-dev
 ```
 
-浏览器打开 `http://localhost:5173`，用默认账号登录。开发模式由 systemd 托管时，`pnpm run dev-server` 的端口以实际启动日志为准。
+> `pnpm` 裸命令在 workspace 下会报 `RECURSIVE` 错误，**一律使用 `pnpm run <script>`**。
+> `src/types/auto-imports.d.ts` 与 `auto-components.d.ts` 由 vite 运行时生成且未提交；fresh clone 首次类型检查前需先跑一次 `pnpm run dev-server`。
 
-## 与后端的契约联动（必读）
+浏览器打开 `http://localhost:5173`，使用默认账号 `SunLin / SunLin@888`（租户「燊霖数智」，与后端初始数据一致）。
 
-1. **API 地址**：`.env.dev` 的 `VITE_BASE_URL` 指向后端 `sunlin-server`；跨机联调必须写**服务器 IP**（如 `http://10.126.126.2:48080`），写 `127.0.0.1` 会解析到客户端自身导致页面一直转圈。
-2. **配置键硬联动**：`sunlin.im.*` 等前后端同名配置键由品牌脚本同步维护，跟版时前后端**必须同期合入同名上游 tag**，避免接口契约漂移。
-3. **版本配对**：本仓 `baseline/ui-1.0.0` ↔ 上游 `v2026.10` ↔ 后端 `baseline/1.0.0`（上游 `v2026.10(jdk25)`）；详见 `docs/governance/version-map.md`。
+## ▍ 06 · 目录结构
 
-## 目录结构
-
+```text
+sunlin-admin-ui/
+├── src/api/             接口封装（按模块）
+├── src/views/           页面（system / infra / bpm / report / pay / mp / im / ai / ai1）
+├── src/components/      通用组件
+├── src/layout/          布局与导航
+├── src/router/          动态路由与路由守卫
+├── src/store/           pinia 状态
+├── src/locales/         国际化文案
+├── src/plugins/         插件注册
+├── src/config/          请求与全局配置
+├── src/utils/           工具函数
+├── src/hooks/           组合式钩子
+├── src/directives/      权限指令
+├── scripts/             brand-ui-core.py 品牌桥接唯一入口
+├── docs/governance/     前端治理文档（初始化清单 / 版本映射 / 提交规范 / 补丁登记）
+├── docs/assets/         README 品牌头图
+├── .claude/skills/      5 个项目级代理技能
+└── AGENTS.md            前端技术栈与禁令
 ```
-src/api/          接口封装（按模块）
-src/views/        页面（按模块；Error/Home/Login/Profile 为通用页）
-src/components/   通用组件；src/layout/ 布局；src/router/ 路由
-src/store/        状态管理；src/locales/ 国际化；src/plugins/ 插件
-src/config/       请求与全局配置；src/utils/ 工具；src/hooks/ 钩子
-scripts/          brand-ui-core.py 品牌桥接脚本
-docs/governance/  前端治理文档（初始化清单 / 版本映射 / 提交规范 / 补丁登记）
-.claude/skills/   项目级代理技能（跟版 / 引入上游模块 / 品牌替换 / 死引用清理 / 残留扫描）
-deploy/           部署产物（服务单元）
-```
 
-## 治理规范
+## ▍ 07 · 工程治理
 
-1. **提交**：Conventional Commits + sign-off，详见 `docs/governance/commit-convention.md`。
-2. **推送**：双仓同步 —— `origin`（GitHub 主仓）+ `origin-gitee`（Gitee 镜像），须在本仓目录显式执行（后端 `git-push-all.sh` 不可跨仓复用）。
-3. **品牌桥接**：`scripts/brand-ui-core.py`（apply / revert 双向幂等，跟版 merge 后重放；作者署名与治理文档受保护机制豁免）。
-4. **跟版 / 引入模块**：优先使用 `.claude/skills/` 中的 `upstream-sync` / `upstream-module-import`，约定与硬约束见各 `SKILL.md` 与根目录 `AGENTS.md`。
-5. **补丁登记**：对上游缺陷的修复先登记 `docs/governance/patch-registry.md`（与后端补丁表联动，如字典接口 P-001）。
-6. **残留扫描**：`promo-scrub` 确保无上游演示数据与推广信息回流；`dead-code-cleanup` 保证模块裁剪无死引用。
+| 约束 | 事实与强制手段 |
+|---|---|
+| 提交 | Conventional Commits + `-s` sign-off |
+| 类型 | 0 错误才可提交；先清 `vue-tsc` 缓存再 `ts:check` |
+| 包管理 | 强制 pnpm 具名脚本，禁用裸 `pnpm dev` |
+| 品牌 | `brand-ui-core.py` apply / revert 双向幂等 |
+| 推送 | `origin` + `origin-gitee` 双推，本仓目录显式执行 |
+| 扫描 | `promo-scrub` / `dead-code-cleanup` 常态化拦截 |
+| 补丁 | 上游缺陷修复先登记 `patch-registry.md` |
 
-## 上游项目与许可
+> **已裁模块不得回归**：mall / member / erp / wms / crm / mes / hrm / fms / pms / oa / iot，及其 `api`、枚举、路由、组件。
+> **保护项**：文件头 `Created by 芋道源码`、`update by 芋艿`、joolun 版权头、MIT 出处引用，任何替换不得触碰。
 
-- 本项目基于 [yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3)（芋道源码，MIT License）构建，页面与组件体系沿用其成果，在此致谢。
-- 本仓库沿用 [MIT License](LICENSE)，协议文件保持上游原样；上游署名与第三方版权头属于合规保留，不在清理范围。
+**代理技能**（`.claude/skills/`）：`upstream-sync` · `upstream-module-import` · `brand-replace` · `dead-code-cleanup` · `promo-scrub`。
+
+## ▍ 08 · 生态与版本
+
+**版本配对**
+
+| 层 | 本仓版本 | 上游基线 | 锚点 tag |
+|---|---|---|---|
+| 前端 | `sunlin-ui-v1.0.0` | yudao-ui-admin-vue3 `v2026.10` @ `283486d` | `baseline/ui-1.0.0` |
+| 后端 | `sunlin-v1.0.0` | ruoyi-vue-pro `v2026.10(jdk25)` @ `67be917c` | `baseline/1.0.0` |
+
+**与后端的契约联动（必读）**
+
+| 契约 | 事实与风险 |
+|---|---|
+| API | `.env.dev` 的 `VITE_BASE_URL` 指向后端；跨机必须写**服务器 IP**，写 `127.0.0.1` 会解析到客户端自身，页面一直转圈 |
+| 配置 | `sunlin.im.*` 等键前后端同名；跟版不同期合入 → 接口契约漂移（IM、字典结构硬联动） |
+| 端口 | 前端 `5173`（`.env` `VITE_PORT`）· 后端 `48080`，变更须同步文档与环境变量 |
+
+仓库：GitHub 主仓 `git@github.com:liaozip/sunlin-admin-ui.git`；Gitee 镜像 `origin-gitee`。后端仓 [sunlin-admin](https://github.com/liaozip/sunlin-admin)（私有仓，同时镜像 Gitee）。
+
+## ▍ 09 · 致谢与许可
+
+本项目基于 [yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3)（芋道源码，MIT License）构建，页面与组件体系沿用其成果，在此致谢；上游演示数据、推广信息与外链已按 MIT 合规边界清理。
+
+本仓库沿用 [MIT License](LICENSE)，协议文件保持上游原样；上游署名与第三方版权头属于合规保留，不在清理范围。
