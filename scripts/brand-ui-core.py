@@ -5,8 +5,8 @@ apply  —— 上游命名 → sunlin 命名（跟版 merge 后重放）
 revert —— sunlin 命名 → 上游命名（跟版 merge 前在临时分支执行）
 
 保护机制：上游作者署名注释（"Created by 芋道源码"）不在替换范围（与后端 @author 保留原则一致）。
-保留项（不替换）：yudaocode / yudao-cloud / yudao-ui-admin-vben / yudao-ui-admin-uniapp /
-yudao-mall-uniapp / yudao-all-in-one —— 均为 README/Home 页的上游出处引用（MIT 合规）。
+文件级排除：README.md / AGENTS.md / docs/governance/ / .claude/ —— 这些文档记录映射关系本身，
+属于治理与 MIT 出处材料，替换它们等于销毁映射依据（apply 在其上必须零改动，幂等自检项）。
 """
 import re
 import subprocess
@@ -14,6 +14,10 @@ import sys
 
 AUTHOR_MARK = "Created by 芋道源码"
 PROTECT = "@@@AUTHOR_KEEP@@@"
+
+# 文件级排除（治理/出处/代理文档，永不替换）
+EXCLUDE_PREFIXES = ("docs/governance/", ".claude/")
+EXCLUDE_NAMES = {"README.md", "AGENTS.md"}
 
 APPLY = [
     ("yudao.module.im.", "sunlin.module.im."),
@@ -50,6 +54,8 @@ def files():
     from pathlib import Path
     exts = {".vue", ".ts", ".tsx", ".js", ".json", ".html", ".md", ".scss", ".css", ""}
     for line in git("ls-files").splitlines():
+        if line.startswith(EXCLUDE_PREFIXES) or Path(line).name in EXCLUDE_NAMES:
+            continue
         p = Path(line)
         # .env / .env.dev / .env.prod 等无标准后缀的配置文件必须显式纳入（Path.suffix 会取到 .dev/.prod）
         if p.suffix in exts or p.name.startswith(".env"):
