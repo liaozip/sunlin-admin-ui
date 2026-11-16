@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/web-types",
   "framework": "vue",
-  "name": "name written in package.json",
-  "version": "version written in package.json",
+  "name": "sunlin-admin-ui",
+  "version": "2026.10-snapshot",
   "contributions": {
     "html": {
       "types-syntax": "typescript",
