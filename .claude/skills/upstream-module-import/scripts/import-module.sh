@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"; cd "$ROOT"   # 仓库根（4 级上级）
 TAG="${1:?用法: import-module.sh <tag> <路径...>}"; shift
 
-[ -n "$(git status --porcelain)" ] && { echo "!! 工作区不干净，先提交或暂存"; exit 1; }
+[ -n "$(git status --porcelain --untracked-files=no)" ] && { echo "!! 工作区不干净，先提交或暂存"; exit 1; }
 git fetch upstream-gitee --tags
 git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || { echo "!! tag 不存在: $TAG"; exit 1; }
 git checkout "$TAG" -- "$@"

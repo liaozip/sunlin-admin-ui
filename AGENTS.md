@@ -14,6 +14,7 @@ Vue 3.5.34 · Vite 8.1.4 · Element Plus 2.13.7 · TypeScript 6.0.3 · pinia 3 �
 - 共享层：`src/components`、`src/utils`、`src/layout`、`src/router`、`src/store`、`src/locales`
 - `src/router/modules/remaining.ts`：上游 detail 页路由集中地（静态 import，删 views 前必查，断裂会卡加载页）
 - `scripts/brand-ui-core.py`：品牌桥接唯一入口；`.claude/skills/`：代理技能；治理文档在 `docs/governance/`
+- `src/types/auto-imports.d.ts`、`auto-components.d.ts`：vite/unplugin 运行时生成且**未提交**；fresh clone 首次 ts:check 前须跑一次 `pnpm run dev-server` 生成，否则满屏 TS2304
 
 ## 标识符映射（唯一一套，与后端仓一致）
 

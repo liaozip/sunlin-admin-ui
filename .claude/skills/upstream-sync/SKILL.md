@@ -32,3 +32,4 @@ bash .claude/skills/upstream-sync/scripts/sync-upstream.sh <tag>    # 例: v2026
 2. 冲突满屏且两侧只差命名 → revert 未生效（漏跑/失败），`git merge --abort` 从头走脚本
 3. ts:check 报"找不到模块"且指向已删目录 → 上游带回了已删模块引用，用 dead-code-cleanup 的 `scan-dead-refs.py` 定位删净
 4. squash 回 main 后 diff 异常膨胀 → 临时分支里混入了人工改动，检查 `sync/<tag>` 分支的两个 chore(brand) 提交是否干净
+5. fresh clone 的 ts:check 报 `ref`/`computed`/`useMessage` 找不到 → `auto-imports.d.ts`/`auto-components.d.ts` 由 vite 生成且未提交：先 `timeout 25s pnpm run dev-server` 生成再重跑（脚本开头已做 preflight）
