@@ -70,8 +70,24 @@ export const getRawRoute = (route: RouteLocationNormalized): RouteLocationNormal
   }
 }
 
+// 路由名：按 / 分段驼峰拼接（如 /system/user → SystemUser、/ai/mind-map → AiMindMap）。
+// 与页面组件 defineOptions({ name }) 的约定保持一致（SystemUser / MpUser / InfraDataSourceConfig），
+// 修复两个问题：① 旧实现用 path 片段生成路由名，不同模块的片段可能同名（system/user 与 mp/user 都得到
+//    'User'），vue-router addRoute 同名会顶掉先注册的路由，导致先注册的页面 404；
+// ② keep-alive include 按路由名缓存，旧名与组件名失配导致页面缓存不生效。
+const routeNameFromPath = (fullPath: string): string => {
+  return fullPath
+    .split('/')
+    .filter((seg) => seg && seg !== '#')
+    .map((seg) => toCamelCase(seg, true))
+    .join('')
+}
+
 // 后端控制路由生成
-export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecordRaw[] => {
+export const generateRoute = (
+  routes: AppCustomRouteRecordRaw[],
+  parentPath = ''
+): AppRouteRecordRaw[] => {
   const res: AppRouteRecordRaw[] = []
   const modulesRoutesKeys = Object.keys(modules)
   for (const route of routes) {
@@ -79,6 +95,8 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
     const pathRoute = isUrl(route.path)
       ? parseExternalRouteLocation(route.path)
       : splitRoutePath(route.path)
+    // 完整路径：路由名与重定向的唯一性依据
+    const fullPath = pathResolve(parentPath, route.path)
     if (componentRoute.path) {
       route.component = componentRoute.path
     }
@@ -124,7 +142,7 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
       name:
         route.componentName && route.componentName.length > 0
           ? route.componentName
-          : toCamelCase(route.path, true),
+          : routeNameFromPath(fullPath),
       redirect: route.redirect,
       meta: meta
     }
@@ -134,7 +152,7 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
       data.meta = {
         hidden: meta.hidden
       }
-      data.name = toCamelCase(route.path, true) + 'Parent'
+      data.name = routeNameFromPath(fullPath) + 'Parent'
       data.redirect = ''
       meta.alwaysShow = true
       const childrenData: AppRouteRecordRaw = {
@@ -142,7 +160,7 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
         name:
           route.componentName && route.componentName.length > 0
             ? route.componentName
-            : toCamelCase(route.path, true),
+            : routeNameFromPath(fullPath),
         redirect: route.redirect,
         meta: meta
       }
@@ -189,7 +207,7 @@ export const generateRoute = (routes: AppCustomRouteRecordRaw[]): AppRouteRecord
         data.component = modules[modulesRoutesKeys[index]]
       }
       if (route.children) {
-        data.children = generateRoute(route.children)
+        data.children = generateRoute(route.children, fullPath)
         // Vue Router 要求路由 name 全局唯一；后端菜单可能生成父子同名，例如 /mall/trade/delivery/express。
         // 父级只有一个同名默认页时才折叠；存在兄弟节点时必须保留子菜单，例如商城装修下的装修模板。
         const sameNameChild = findDescendantRouteByName(data.children, data.name)
