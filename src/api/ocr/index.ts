@@ -139,16 +139,19 @@ export const orderLangs = (langs: OcrLang[]): OcrLang[] => {
   return DEFAULT_LANGS.filter((lang) => selected.has(lang))
 }
 
+const OCR_IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'bmp', 'webp', 'gif', 'heic'])
+const OCR_CONVERTED_EXTENSIONS = new Set(['tif', 'tiff', 'svg'])
+
 export const inferSourceKind = (input?: string): OcrSourceKind => {
   if (!input) return 'unknown'
-  const value = input.toLowerCase()
-  if (value.includes('pdf')) return 'pdf'
-  if (/\.(tif|tiff|svg)(\?|$)/.test(value) || value.includes('tiff') || value.includes('svg')) {
-    return 'converted'
-  }
-  if (/\.(png|jpe?g|bmp|webp|gif|heic)(\?|$)/.test(value) || value.startsWith('image/')) {
-    return 'image'
-  }
+  const value = input.trim().toLowerCase()
+  const extension = value.match(/\.([a-z0-9]+)(?:\?|$)/)?.[1]
+  if (extension === 'pdf') return 'pdf'
+  if (extension && OCR_CONVERTED_EXTENSIONS.has(extension)) return 'converted'
+  if (extension && OCR_IMAGE_EXTENSIONS.has(extension)) return 'image'
+  if (value.startsWith('application/pdf')) return 'pdf'
+  if (value.startsWith('image/tiff') || value.includes('svg+xml')) return 'converted'
+  if (value.startsWith('image/')) return 'image'
   return 'unknown'
 }
 
