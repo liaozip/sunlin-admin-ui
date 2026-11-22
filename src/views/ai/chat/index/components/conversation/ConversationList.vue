@@ -134,6 +134,8 @@
 </template>
 
 <script setup lang="ts">
+import { ElMessage, ElMessageBox } from 'element-plus'
+
 import { parseId } from '@/utils/id'
 
 import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversation'
@@ -366,7 +368,7 @@ const handleRoleRepository = async () => {
 /** 监听选中的对话 */
 const { activeId } = toRefs(props)
 watch(activeId, async (newValue, _oldValue) => {
-  activeConversationId.value = newValue ? parseId(newValue) as number : null
+  activeConversationId.value = newValue ? (parseId(newValue) as number) : null
 })
 
 // 定义 public 方法

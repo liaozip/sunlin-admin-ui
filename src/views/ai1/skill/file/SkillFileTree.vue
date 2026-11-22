@@ -71,7 +71,13 @@
   </div>
 </template>
 <script setup lang="ts">
-import type { AllowDropFunction, AllowDropType, NodeDropType, TreeInstance } from 'element-plus'
+import {
+  ElMessageBox,
+  type AllowDropFunction,
+  type AllowDropType,
+  type NodeDropType,
+  type TreeInstance
+} from 'element-plus'
 import { checkPermi } from '@/utils/permission'
 import { DICT_TYPE, getDictLabel } from '@/utils/dict'
 import { handleTree } from '@/utils/tree'
