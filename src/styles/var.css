@@ -1,4 +1,45 @@
 :root {
+  /* ============ 品牌视觉 token（加载页 / 登录页统一基准） ============
+   * 设计取向：明亮克制的高端商业质感（非霓虹赛博风）——浅色基底、柔和弥散光晕、
+   * 低饱和品牌色、细腻分层与呼吸留白，科技感来自秩序与细节而非发光特效。
+   * index.html 为首屏内联样式、需保留硬编码值，因此新增或调整视觉时，
+   * 请同步 index.html #loader-wrapper 与此处变量，保持两页一致。
+   */
+  /* 底色与表面 */
+  --brand-canvas: #f6f8fc;
+  --brand-canvas-deep: #eef2f9;
+  --brand-surface: #ffffff;
+  --brand-surface-soft: #fbfcfe;
+
+  /* 品牌主色（低饱和靛蓝，源自品牌 Logo 主色） */
+  --brand-primary: #2f4b8f;
+  --brand-primary-deep: #1f3568;
+  --brand-primary-soft: #e8edf9;
+  --brand-accent: #2e8b84;
+  --brand-accent-soft: #e2f1ef;
+
+  /* 文字层级 */
+  --brand-text-strong: #16233f;
+  --brand-text: #33415c;
+  --brand-text-sub: #6b7a93;
+  --brand-text-muted: #9aa6bb;
+  --brand-text-invert: #ffffff;
+
+  /* 线条与光影 */
+  --brand-line: rgba(22, 35, 63, 0.08);
+  --brand-line-soft: rgba(22, 35, 63, 0.05);
+  --brand-shadow-card: 0 24px 64px -28px rgba(22, 35, 63, 0.28);
+  --brand-shadow-soft: 0 8px 28px -16px rgba(22, 35, 63, 0.18);
+
+  /* 弥散光晕（柔和、非赛博） */
+  --brand-aurora-1: rgba(47, 75, 143, 0.14);
+  --brand-aurora-2: rgba(46, 139, 132, 0.12);
+  --brand-aurora-3: rgba(120, 140, 200, 0.1);
+
+  /* 排版：品牌展示字重 / 等宽（编号、参数等规格化信息） */
+  --brand-font-display: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  --brand-font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
   --login-bg-color: #293146;
 
   --left-menu-max-width: 200px;
