@@ -1,4 +1,23 @@
 :root {
+  /* ============ 品牌科技视觉 token（与 index.html #loader-wrapper 加载页同源） ============
+   * 统一「加载页 / 登录页」的配色基准。index.html 为首屏内联样式、需保留硬编码值，
+   * 因此新增或调整视觉时，请同步 index.html #loader-wrapper 与此处变量，保持两页一致。
+   */
+  --brand-bg-1: #0b1220;
+  --brand-bg-2: #0f1d3a;
+  --brand-bg-3: #142b52;
+  --brand-sky: #38bdf8;
+  --brand-indigo: #6366f1;
+  --brand-indigo-deep: #4f6df5;
+  --brand-teal: #2dd4bf;
+  --brand-violet: #a5b4fc;
+  --brand-text-strong: #f1f5f9;
+  --brand-text: #e2e8f0;
+  --brand-text-sub: #94a3b8;
+  --brand-text-muted: #64748b;
+  --brand-text-en: #7dd3fc;
+  --brand-grid-line: rgba(148, 163, 184, 0.06);
+
   --login-bg-color: #293146;
 
   --left-menu-max-width: 200px;
