@@ -18,40 +18,64 @@
       </div>
     </header>
 
-    <!-- 主体：左侧品牌叙事 + 右侧登录卡片 -->
+    <!-- 主体：左侧品牌叙事 + 右侧精密登录面板 -->
     <main class="sunlin-login__body">
       <section class="login-brand lt-xl:hidden">
-        <div class="login-brand__badge">
-          <span class="badge-dot"></span>
-          企业级单体开发底座
+        <!-- 品牌主标识：三级字号层次 -->
+        <div class="login-brand__lockup">
+          <h1 class="login-brand__cn">燊霖数智</h1>
+          <p class="login-brand__en">SUNLIN-DIT</p>
+          <p class="login-brand__full">SUNLIN DIGITAL INTELLIGENCE TECHNOLOGY</p>
         </div>
-        <h1 class="login-brand__title">{{ appStore.getTitle }}</h1>
-        <p class="login-brand__en">SUNLIN DIGITAL INTELLIGENCE TECHNOLOGY</p>
-        <p class="login-brand__welcome">{{ t('login.welcome') }}</p>
-        <p class="login-brand__desc">{{ t('login.message') }}</p>
-        <ul class="login-brand__points">
-          <li>
-            <span class="point-mark"></span>
-            统一身份与权限底座
+
+        <!-- 细线 + 徽标 -->
+        <div class="login-brand__rule">
+          <span class="rule-line"></span>
+          <span class="rule-badge">企业级单体开发底座</span>
+        </div>
+
+        <!-- 欢迎语 -->
+        <div class="login-brand__greet">
+          <p class="greet-title">{{ t('login.welcome') }}</p>
+          <p class="greet-desc">{{ t('login.message') }}</p>
+        </div>
+
+        <!-- 能力规格卡：编号 + 标题 -->
+        <ul class="login-brand__specs">
+          <li class="spec">
+            <span class="spec-no">01</span>
+            <span class="spec-title">统一身份与权限底座</span>
           </li>
-          <li>
-            <span class="point-mark"></span>
-            全链路数字化治理能力
+          <li class="spec">
+            <span class="spec-no">02</span>
+            <span class="spec-title">全链路数字化治理能力</span>
           </li>
-          <li>
-            <span class="point-mark"></span>
-            数字智能驱动业务增长
+          <li class="spec">
+            <span class="spec-no">03</span>
+            <span class="spec-title">数字智能驱动业务增长</span>
           </li>
         </ul>
+
+        <!-- slogan -->
         <p class="login-brand__slogan">燊霖数智科技 · 数字智能驱动</p>
       </section>
 
       <section class="login-card">
+        <!-- 四角装饰角标：精密仪器感 -->
+        <span class="corner corner--tl"></span>
+        <span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span>
+        <span class="corner corner--br"></span>
+
         <div class="login-card__head">
-          <p class="login-card__eyebrow">{{ appStore.getTitle }}</p>
+          <p class="login-card__eyebrow">
+            <span class="eyebrow-tag">AUTH</span>
+            {{ appStore.getTitle }}
+          </p>
           <h2 class="login-card__title">欢迎回来</h2>
           <p class="login-card__subtitle">请使用您的企业账号登录管理控制台</p>
         </div>
+
         <div class="login-card__body">
           <Transition appear enter-active-class="animate__animated animate__bounceInRight">
             <div class="login-card__forms">
@@ -70,13 +94,14 @@
             </div>
           </Transition>
         </div>
+
         <p class="login-card__foot">登录即代表您同意平台服务条款与隐私政策</p>
       </section>
     </main>
 
     <footer class="sunlin-login__footer">
-      <span>© 2026 {{ appStore.getTitle }}</span>
-      <span class="footer-sep">·</span>
+      <span class="footer-brand">© 2026 {{ appStore.getTitle }}</span>
+      <span class="footer-sep"></span>
       <span>企业级单体开发底座</span>
     </footer>
   </div>
@@ -211,139 +236,171 @@ const prefixCls = getPrefixCls('login')
   }
 }
 
-/* 主体布局 */
+/* 主体布局：左右两栏 */
 .sunlin-login__body {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 96px;
+  gap: 104px;
   width: 100%;
   min-height: 100%;
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 96px 48px 72px;
 }
 
-/* 左侧品牌叙事 */
+/* ================= 左侧品牌叙事：编辑式排版 ================= */
 .login-brand {
   flex: 1;
   min-width: 0;
-  max-width: 520px;
+  max-width: 540px;
 
-  &__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 30px;
-    padding: 0 14px;
+  /* 品牌主标识：三级字号层次 */
+  &__lockup {
     margin-bottom: 26px;
-    border: 1px solid var(--brand-line);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: var(--brand-shadow-soft);
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--brand-text-sub);
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      box-shadow: 0 0 0 3px var(--brand-accent-soft);
-    }
   }
 
-  &__title {
+  &__cn {
     margin: 0;
-    font-size: 34px;
+    font-family: var(--brand-font-display);
+    font-size: 52px;
     font-weight: 700;
+    /* 中文大标题用紧字距，视觉更聚拢有力 */
     letter-spacing: 2px;
-    line-height: 1.3;
+    line-height: 1.05;
     color: var(--brand-text-strong);
   }
 
   &__en {
-    margin: 14px 0 0;
-    font-size: 12px;
-    letter-spacing: 4px;
+    margin: 16px 0 0;
+    font-family: var(--brand-font-display);
+    font-size: 20px;
+    font-weight: 600;
+    /* 英文用宽字距，与中文形成节奏对比 */
+    letter-spacing: 10px;
+    color: var(--brand-primary);
+  }
+
+  &__full {
+    margin: 9px 0 0;
+    font-family: var(--brand-font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
     color: var(--brand-text-muted);
   }
 
-  &__welcome {
-    margin: 38px 0 0;
-    font-size: 21px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--brand-text-strong);
-  }
+  /* 细线 + 徽标：徽标左对齐，细线向右延伸至栏尾 */
+  &__rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
 
-  &__desc {
-    margin: 8px 0 0;
-    font-size: 14px;
-    line-height: 1.8;
-    letter-spacing: 1px;
-    color: var(--brand-text-sub);
-  }
+    .rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brand-line), transparent);
+    }
 
-  &__points {
-    margin: 30px 0 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      letter-spacing: 1px;
+    .rule-badge {
+      flex: 0 0 auto;
+      order: -1;
+      height: 26px;
+      padding: 0 12px;
+      border: 1px solid var(--brand-line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 11.5px;
+      line-height: 24px;
+      letter-spacing: 0.5px;
       color: var(--brand-text-sub);
     }
+  }
 
-    .point-mark {
-      position: relative;
-      width: 16px;
-      height: 16px;
-      flex: 0 0 16px;
-      border-radius: 50%;
-      background: var(--brand-primary-soft);
+  /* 欢迎语 */
+  &__greet {
+    .greet-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--brand-text-strong);
+    }
 
-      &::after {
-        position: absolute;
-        top: 5px;
-        left: 5px;
-        width: 5px;
-        height: 2px;
-        border-left: 1.6px solid var(--brand-primary);
-        border-bottom: 1.6px solid var(--brand-primary);
-        transform: rotate(-45deg);
-        content: '';
-      }
+    .greet-desc {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.8;
+      letter-spacing: 0.5px;
+      color: var(--brand-text-sub);
     }
   }
 
-  &__slogan {
-    margin: 40px 0 0;
-    padding-top: 22px;
+  /* 能力规格卡：三列编号卡片 */
+  &__specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
     border-top: 1px solid var(--brand-line-soft);
-    font-size: 12px;
-    letter-spacing: 3px;
+
+    .spec {
+      padding: 16px 16px 0 0;
+      border-right: 1px solid var(--brand-line-soft);
+
+      &:not(:first-child) {
+        padding-left: 16px;
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    .spec-no {
+      display: block;
+      font-family: var(--brand-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--brand-accent);
+    }
+
+    .spec-title {
+      display: block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.3px;
+      color: var(--brand-text);
+    }
+  }
+
+  /* slogan：等宽小字，与上方内容形成收尾 */
+  &__slogan {
+    margin: 26px 0 0;
+    font-family: var(--brand-font-mono);
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
     color: var(--brand-text-muted);
   }
 }
 
-/* 右侧登录卡片 */
+/* ================= 右侧登录面板：精密仪器感 ================= */
 .login-card {
   position: relative;
   flex: 0 0 408px;
   width: 408px;
   max-width: 100%;
-  padding: 36px 34px 26px;
+  padding: 30px 32px 20px;
   border: 1px solid var(--brand-line);
-  border-radius: 18px;
+  border-radius: 4px;
   background: var(--brand-surface);
   box-shadow: var(--brand-shadow-card);
 
@@ -367,31 +424,84 @@ const prefixCls = getPrefixCls('login')
   --el-bg-color: #ffffff;
   --el-bg-color-overlay: #ffffff;
 
+  /* 四角装饰角标 */
+  .corner {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-color: var(--brand-primary);
+    border-style: solid;
+    border-width: 0;
+    opacity: 0.55;
+
+    &--tl {
+      top: -1px;
+      left: -1px;
+      border-top-width: 1.5px;
+      border-left-width: 1.5px;
+    }
+
+    &--tr {
+      top: -1px;
+      right: -1px;
+      border-top-width: 1.5px;
+      border-right-width: 1.5px;
+    }
+
+    &--bl {
+      bottom: -1px;
+      left: -1px;
+      border-bottom-width: 1.5px;
+      border-left-width: 1.5px;
+    }
+
+    &--br {
+      bottom: -1px;
+      right: -1px;
+      border-bottom-width: 1.5px;
+      border-right-width: 1.5px;
+    }
+  }
+
+  /* 卡片头：品牌眉标 + 主标题 + 副标题 */
   &__head {
-    margin-bottom: 24px;
-    padding-bottom: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--brand-line-soft);
   }
 
   &__eyebrow {
-    margin: 0 0 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-family: var(--brand-font-mono);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 1.4px;
+    color: var(--brand-text-muted);
+
+    .eyebrow-tag {
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--brand-primary-soft);
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--brand-primary);
+    }
   }
 
   &__title {
     margin: 0;
     font-size: 23px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     color: var(--brand-text-strong);
   }
 
   &__subtitle {
     margin: 8px 0 0;
-    font-size: 13px;
+    font-size: 12.5px;
     letter-spacing: 0.5px;
     color: var(--brand-text-sub);
   }
@@ -405,12 +515,12 @@ const prefixCls = getPrefixCls('login')
   }
 
   &__foot {
-    margin: 24px 0 0;
+    margin: 22px 0 0;
     padding-top: 16px;
     border-top: 1px solid var(--brand-line-soft);
     font-size: 11px;
     line-height: 1.6;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     text-align: center;
     color: var(--brand-text-muted);
   }
@@ -501,14 +611,23 @@ const prefixCls = getPrefixCls('login')
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   padding: 0 24px 26px;
   font-size: 12px;
   letter-spacing: 1px;
   color: var(--brand-text-muted);
 
+  .footer-brand {
+    font-family: var(--brand-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+
+  /* 分隔用短横线，替代圆点，更贴合精密排版 */
   .footer-sep {
-    opacity: 0.6;
+    width: 22px;
+    height: 1px;
+    background: var(--brand-line);
   }
 }
 </style>

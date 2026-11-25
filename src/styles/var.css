@@ -36,6 +36,10 @@
   --brand-aurora-2: rgba(46, 139, 132, 0.12);
   --brand-aurora-3: rgba(120, 140, 200, 0.1);
 
+  /* 排版：品牌展示字重 / 等宽（编号、参数等规格化信息） */
+  --brand-font-display: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  --brand-font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
   --login-bg-color: #293146;
 
   --left-menu-max-width: 200px;
