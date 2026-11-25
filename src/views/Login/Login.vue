@@ -1,16 +1,10 @@
 <template>
   <div :class="prefixCls" class="sunlin-login">
-    <!-- 背景层：与 index.html #loader-wrapper 加载页同源的科技品牌视觉 -->
+    <!-- 背景层：与 index.html #loader-wrapper 加载页同源的明亮品牌视觉 -->
+    <div class="sunlin-login__aurora sunlin-login__aurora--1"></div>
+    <div class="sunlin-login__aurora sunlin-login__aurora--2"></div>
+    <div class="sunlin-login__aurora sunlin-login__aurora--3"></div>
     <div class="sunlin-login__grid"></div>
-    <div class="sunlin-login__glow sunlin-login__glow--1"></div>
-    <div class="sunlin-login__glow sunlin-login__glow--2"></div>
-    <div class="sunlin-login__particles" aria-hidden="true">
-      <span class="particle" style="left: 12%; width: 4px; height: 4px; animation-duration: 7s; animation-delay: 0s"></span>
-      <span class="particle" style="left: 30%; width: 6px; height: 6px; animation-duration: 9s; animation-delay: 2s"></span>
-      <span class="particle" style="left: 52%; width: 3px; height: 3px; animation-duration: 6s; animation-delay: 1s"></span>
-      <span class="particle" style="left: 68%; width: 5px; height: 5px; animation-duration: 10s; animation-delay: 3s"></span>
-      <span class="particle" style="left: 85%; width: 4px; height: 4px; animation-duration: 8s; animation-delay: 5s"></span>
-    </div>
 
     <!-- 顶栏：移动端展示品牌，右侧保留主题 / 语言切换 -->
     <header class="sunlin-login__topbar">
@@ -24,20 +18,40 @@
       </div>
     </header>
 
-    <!-- 主体：左侧品牌叙事 + 右侧玻璃拟态登录卡片 -->
+    <!-- 主体：左侧品牌叙事 + 右侧登录卡片 -->
     <main class="sunlin-login__body">
       <section class="login-brand lt-xl:hidden">
-        <img alt="" class="login-brand__logo" src="@/assets/imgs/logo.png" />
+        <div class="login-brand__badge">
+          <span class="badge-dot"></span>
+          企业级单体开发底座
+        </div>
         <h1 class="login-brand__title">{{ appStore.getTitle }}</h1>
         <p class="login-brand__en">SUNLIN DIGITAL INTELLIGENCE TECHNOLOGY</p>
-        <div class="login-brand__line"></div>
         <p class="login-brand__welcome">{{ t('login.welcome') }}</p>
         <p class="login-brand__desc">{{ t('login.message') }}</p>
+        <ul class="login-brand__points">
+          <li>
+            <span class="point-mark"></span>
+            统一身份与权限底座
+          </li>
+          <li>
+            <span class="point-mark"></span>
+            全链路数字化治理能力
+          </li>
+          <li>
+            <span class="point-mark"></span>
+            数字智能驱动业务增长
+          </li>
+        </ul>
         <p class="login-brand__slogan">燊霖数智科技 · 数字智能驱动</p>
       </section>
 
       <section class="login-card">
-        <div class="login-card__shine"></div>
+        <div class="login-card__head">
+          <p class="login-card__eyebrow">{{ appStore.getTitle }}</p>
+          <h2 class="login-card__title">欢迎回来</h2>
+          <p class="login-card__subtitle">请使用您的企业账号登录管理控制台</p>
+        </div>
         <div class="login-card__body">
           <Transition appear enter-active-class="animate__animated animate__bounceInRight">
             <div class="login-card__forms">
@@ -56,6 +70,7 @@
             </div>
           </Transition>
         </div>
+        <p class="login-card__foot">登录即代表您同意平台服务条款与隐私政策</p>
       </section>
     </main>
 
@@ -91,83 +106,63 @@ const prefixCls = getPrefixCls('login')
 </script>
 
 <style lang="scss" scoped>
-/* 与 index.html #loader-wrapper 保持同一套渐变 / 光晕 / 网格 / 粒子视觉 */
+/* 与 index.html #loader-wrapper 同一套视觉语言：明亮克制的商业质感，非霓虹赛博风 */
 .sunlin-login {
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: auto;
   color: var(--brand-text);
   background:
-    radial-gradient(ellipse at 20% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
-    linear-gradient(135deg, var(--brand-bg-1) 0%, var(--brand-bg-2) 45%, var(--brand-bg-3) 100%);
+    radial-gradient(ellipse 55% 45% at 16% 10%, var(--brand-aurora-1) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 42% at 86% 88%, var(--brand-aurora-2) 0%, transparent 62%),
+    radial-gradient(ellipse 42% 38% at 74% 14%, var(--brand-aurora-3) 0%, transparent 60%),
+    linear-gradient(168deg, var(--brand-canvas) 0%, var(--brand-canvas-deep) 100%);
 }
 
+/* 柔和弥散光晕 */
+.sunlin-login__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+
+  &--1 {
+    width: 560px;
+    height: 560px;
+    left: -160px;
+    top: -180px;
+    background: radial-gradient(circle, var(--brand-aurora-1) 0%, transparent 70%);
+  }
+
+  &--2 {
+    width: 520px;
+    height: 520px;
+    right: -140px;
+    bottom: -180px;
+    background: radial-gradient(circle, var(--brand-aurora-2) 0%, transparent 70%);
+  }
+
+  &--3 {
+    width: 420px;
+    height: 420px;
+    right: 16%;
+    top: 6%;
+    background: radial-gradient(circle, var(--brand-aurora-3) 0%, transparent 70%);
+  }
+}
+
+/* 极淡底纹网格，纯质感、无发光 */
 .sunlin-login__grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--brand-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--brand-grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, transparent 75%);
+    linear-gradient(rgba(22, 35, 63, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 35, 63, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, transparent 76%);
   pointer-events: none;
-}
-
-.sunlin-login__glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.4;
-  animation: sunlinGlowFloat 12s ease-in-out infinite alternate;
-  pointer-events: none;
-
-  &--1 {
-    width: 520px;
-    height: 520px;
-    left: -140px;
-    top: -140px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, transparent 70%);
-  }
-
-  &--2 {
-    width: 460px;
-    height: 460px;
-    right: -120px;
-    bottom: -120px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, transparent 70%);
-    animation-delay: -4s;
-  }
-}
-
-@keyframes sunlinGlowFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -30px) scale(1.15); }
-}
-
-.sunlin-login__particles {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-
-  .particle {
-    position: absolute;
-    bottom: -10px;
-    border-radius: 50%;
-    background: rgba(125, 211, 252, 0.5);
-    box-shadow: 0 0 8px rgba(125, 211, 252, 0.6);
-    animation: sunlinParticleRise linear infinite;
-  }
-}
-
-@keyframes sunlinParticleRise {
-  0% { transform: translateY(0); opacity: 0; }
-  10% { opacity: 0.8; }
-  90% { opacity: 0.4; }
-  100% { transform: translateY(-100vh); opacity: 0; }
 }
 
 /* 顶栏 */
@@ -180,38 +175,38 @@ const prefixCls = getPrefixCls('login')
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
-  padding: 0 40px;
+  height: 72px;
+  padding: 0 44px;
 
   .topbar-brand {
     display: flex;
     align-items: center;
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       margin-right: 12px;
     }
 
     .brand-name {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 600;
       color: var(--brand-text-strong);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
   }
 
   .topbar-tools {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin-left: auto;
-    color: var(--brand-text);
+    color: var(--brand-text-sub);
 
     :deep(svg),
     :deep(.el-icon),
     :deep(i) {
-      color: var(--brand-text);
+      color: var(--brand-text-sub);
     }
   }
 }
@@ -223,119 +218,182 @@ const prefixCls = getPrefixCls('login')
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 80px;
+  gap: 96px;
   width: 100%;
-  height: 100%;
-  max-width: 1280px;
+  min-height: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 68px 48px 56px;
+  padding: 96px 48px 72px;
 }
 
 /* 左侧品牌叙事 */
 .login-brand {
   flex: 1;
   min-width: 0;
+  max-width: 520px;
 
-  &__logo {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 28px;
-    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 14px;
+    margin-bottom: 26px;
+    border: 1px solid var(--brand-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: var(--brand-shadow-soft);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--brand-text-sub);
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      box-shadow: 0 0 0 3px var(--brand-accent-soft);
+    }
   }
 
   &__title {
     margin: 0;
-    font-size: 40px;
+    font-size: 34px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
+    line-height: 1.3;
     color: var(--brand-text-strong);
-    text-shadow: 0 0 24px rgba(56, 189, 248, 0.55), 0 0 60px rgba(99, 102, 241, 0.3);
   }
 
   &__en {
-    margin: 12px 0 0;
-    font-size: 13px;
-    letter-spacing: 6px;
-    color: var(--brand-text-en);
-    opacity: 0.85;
-  }
-
-  &__line {
-    width: 64px;
-    height: 3px;
-    margin: 32px 0;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--brand-sky), var(--brand-indigo-deep));
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    margin: 14px 0 0;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--brand-text-muted);
   }
 
   &__welcome {
-    margin: 0 0 8px;
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    color: var(--brand-text);
+    margin: 38px 0 0;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--brand-text-strong);
   }
 
   &__desc {
-    margin: 0;
-    font-size: 15px;
-    letter-spacing: 2px;
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: 1px;
     color: var(--brand-text-sub);
   }
 
+  &__points {
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--brand-text-sub);
+    }
+
+    .point-mark {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      border-radius: 50%;
+      background: var(--brand-primary-soft);
+
+      &::after {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        width: 5px;
+        height: 2px;
+        border-left: 1.6px solid var(--brand-primary);
+        border-bottom: 1.6px solid var(--brand-primary);
+        transform: rotate(-45deg);
+        content: '';
+      }
+    }
+  }
+
   &__slogan {
-    margin: 48px 0 0;
-    font-size: 13px;
-    letter-spacing: 4px;
+    margin: 40px 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--brand-line-soft);
+    font-size: 12px;
+    letter-spacing: 3px;
     color: var(--brand-text-muted);
   }
 }
 
-/* 右侧玻璃拟态登录卡片 */
+/* 右侧登录卡片 */
 .login-card {
   position: relative;
-  flex: 0 0 420px;
-  max-width: 420px;
-  padding: 36px 32px;
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  border-radius: 20px;
-  background: linear-gradient(160deg, rgba(20, 43, 82, 0.55), rgba(11, 18, 32, 0.65));
-  box-shadow:
-    0 20px 60px rgba(2, 8, 23, 0.55),
-    inset 0 0 60px rgba(56, 189, 248, 0.05),
-    0 0 1px rgba(125, 211, 252, 0.4);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  flex: 0 0 408px;
+  width: 408px;
+  max-width: 100%;
+  padding: 36px 34px 26px;
+  border: 1px solid var(--brand-line);
+  border-radius: 18px;
+  background: var(--brand-surface);
+  box-shadow: var(--brand-shadow-card);
 
-  /* 局部覆盖 Element Plus 变量，保证表单在深色玻璃上始终可读（不随 light/dark 主题漂移） */
-  --el-color-primary: #38bdf8;
-  --el-color-primary-light-3: #7dd3fc;
-  --el-color-primary-light-5: #bae6fd;
-  --el-color-primary-light-7: #e0f2fe;
-  --el-color-primary-light-8: #f0f9ff;
-  --el-color-primary-light-9: #f0f9ff;
-  --el-color-primary-dark-2: #0ea5e9;
-  --el-text-color-primary: #e2e8f0;
-  --el-text-color-regular: #cbd5e1;
-  --el-text-color-secondary: #94a3b8;
-  --el-text-color-placeholder: #64748b;
-  --el-border-color: rgba(148, 163, 184, 0.35);
-  --el-border-color-light: rgba(148, 163, 184, 0.25);
-  --el-fill-color-blank: rgba(11, 18, 32, 0.5);
-  --el-fill-color-light: rgba(56, 189, 248, 0.08);
-  --el-bg-color: transparent;
-  --el-bg-color-overlay: #142b52;
+  /* 局部覆盖 Element Plus 变量：登录页固定浅色，表单在白底上保持清晰可读 */
+  --el-color-primary: #2f4b8f;
+  --el-color-primary-light-3: #5a72ac;
+  --el-color-primary-light-5: #8a9cc4;
+  --el-color-primary-light-7: #bcc7dc;
+  --el-color-primary-light-8: #d5dceb;
+  --el-color-primary-light-9: #eef1f7;
+  --el-color-primary-dark-2: #233a72;
+  --el-text-color-primary: #16233f;
+  --el-text-color-regular: #33415c;
+  --el-text-color-secondary: #6b7a93;
+  --el-text-color-placeholder: #9aa6bb;
+  --el-border-color: #dde3ee;
+  --el-border-color-light: #e8ecf4;
+  --el-border-color-lighter: #eef1f7;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f4f6fa;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
 
-  &__shine {
-    position: absolute;
-    top: -1px;
-    left: 24px;
-    width: 120px;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--brand-sky), transparent);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  &__head {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--brand-line-soft);
+  }
+
+  &__eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--brand-primary);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--brand-text-strong);
+  }
+
+  &__subtitle {
+    margin: 8px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--brand-text-sub);
   }
 
   &__forms {
@@ -346,26 +404,45 @@ const prefixCls = getPrefixCls('login')
     min-height: 0;
   }
 
+  &__foot {
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--brand-line-soft);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: var(--brand-text-muted);
+  }
+
   :deep(.login-form-pane) {
     width: 100%;
     margin: auto;
     padding: 0;
   }
 
-  /* 表单标题 */
+  /* 表单内的状态标题（登录 / 注册 / 手机登录…）：弱化为次级，避免与卡片头部争主次 */
   :deep(h2) {
-    color: var(--brand-text-strong);
-    letter-spacing: 2px;
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--brand-text-sub);
   }
 
-  /* 输入框 */
+  /* 输入框：柔和描边 + 聚焦时品牌色 */
   :deep(.el-input__wrapper) {
-    background-color: var(--el-fill-color-blank);
+    background-color: var(--brand-surface-soft);
     box-shadow: 0 0 0 1px var(--el-border-color) inset;
+    transition: box-shadow 0.2s ease;
 
-    &:hover,
+    &:hover {
+      box-shadow: 0 0 0 1px #c6d0e2 inset;
+    }
+
     &.is-focus {
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7) inset, 0 0 12px rgba(56, 189, 248, 0.25);
+      background-color: var(--brand-surface);
+      box-shadow: 0 0 0 1px var(--brand-primary) inset, 0 0 0 3px var(--brand-primary-soft);
     }
   }
 
@@ -385,42 +462,47 @@ const prefixCls = getPrefixCls('login')
   }
 
   :deep(.el-divider__text) {
-    background-color: transparent;
+    background-color: var(--brand-surface);
   }
 
-  :deep(.el-divider__line) {
-    --el-border-color: rgba(148, 163, 184, 0.2);
-  }
-
-  /* 主按钮：品牌渐变 + 发光 */
+  /* 主按钮：品牌实色，克制的通透感 */
   :deep(.el-button--primary) {
     border: none;
-    background: linear-gradient(135deg, var(--brand-sky), var(--brand-indigo-deep));
-    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-deep) 100%);
+    box-shadow: 0 6px 16px -6px rgba(47, 75, 143, 0.5);
 
     &:hover {
-      background: linear-gradient(135deg, #7dd3fc, #6366f1);
+      background: linear-gradient(135deg, var(--brand-primary-deep) 0%, #17274d 100%);
+    }
+  }
+
+  :deep(.el-button:not(.el-button--primary)) {
+    border-color: var(--el-border-color);
+    color: var(--brand-text);
+    background: var(--brand-surface-soft);
+
+    &:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--brand-primary-soft);
     }
   }
 
   :deep(.el-card) {
-    background-color: transparent;
-    border-color: rgba(148, 163, 184, 0.2);
+    background-color: var(--brand-surface-soft);
+    border-color: var(--brand-line-soft);
   }
 }
 
 /* 页脚 */
 .sunlin-login__footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 48px;
+  padding: 0 24px 26px;
   font-size: 12px;
   letter-spacing: 1px;
   color: var(--brand-text-muted);
